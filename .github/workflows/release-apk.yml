@@ -42,23 +42,30 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools platforms;android-35 build-tools;35.0.0"
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      # assembleDebug is used deliberately: it produces a signed,
-      # installable APK without release signing secrets, whereas an
-      # unsigned assembleRelease APK cannot be installed directly.
-      - name: Build installable APK (assembleDebug)
-        run: ./gradlew assembleDebug --stacktrace
+      # The release build type is signed with the debug key in
+      # app/build.gradle.kts, so assembleRelease yields an installable
+      # APK. Fall back to assembleDebug if the release build fails.
+      - name: Build APK (assembleRelease, fallback assembleDebug)
+        run: |
+          if ! ./gradlew assembleRelease --stacktrace; then
+            echo "assembleRelease failed; falling back to assembleDebug"
+            ./gradlew assembleDebug --stacktrace
+          fi
 
       - name: Rename APK
         run: |
-          APK_PATH=$(find app/build/outputs/apk/debug -name "*.apk" | head -n 1)
+          APK_PATH=$(find app/build/outputs/apk -name "*.apk" ! -name "*unsigned*" | sort | head -n 1)
           if [ -z "$APK_PATH" ]; then
-            echo "No debug APK found" >&2
+            echo "No installable APK found" >&2
             exit 1
           fi
+          echo "Found APK: $APK_PATH"
           cp "$APK_PATH" "NetPulse-${RELEASE_TAG}.apk"
           ls -lh "NetPulse-${RELEASE_TAG}.apk"
 
