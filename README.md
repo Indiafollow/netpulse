@@ -42,11 +42,19 @@
 
 ## 📸 Screenshots
 
-> 📱 **Real device screenshots coming soon.** Screenshots from a real device / VM test (Dashboard, Device Discovery, IP Camera Viewer, Wi-Fi Audit, and Tools) will be added here — no mockups.
+> Rendered directly from the compiled **NetPulse v5.5.0** Jetpack Compose UI (`1081×2401`) using anonymized demo data (`192.0.2.x`, `DemoFiber-5G`) — no design mockups and no personal network data.
 
-| Dashboard | Devices | IP Camera | Wi-Fi Audit | Tools |
-|---|---|---|---|---|
-| _Coming soon_ | _Coming soon_ | _Coming soon_ | _Coming soon_ | _Coming soon_ |
+| Overview / Dashboard | Devices | Device Detail |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/01-overview.png" width="240" alt="Overview Dashboard" /> | <img src="docs/screenshots/02-devices.png" width="240" alt="Devices Discovery" /> | <img src="docs/screenshots/03-device-detail.png" width="240" alt="Device Detail" /> |
+
+| Cameras / IP Camera Viewer | Wi-Fi Security Audit | Router Audit |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/04-cameras.png" width="240" alt="IP Camera Viewer" /> | <img src="docs/screenshots/05-wifi-audit.png" width="240" alt="Wi-Fi Security Audit" /> | <img src="docs/screenshots/06-router-audit.png" width="240" alt="Router Audit" /> |
+
+| Tools (Pro Mode) | Traffic Monitor | Networks Hub |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/07-tools.png" width="240" alt="Network Tools" /> | <img src="docs/screenshots/08-traffic-monitor.png" width="240" alt="Traffic Monitor" /> | <img src="docs/screenshots/09-networks.png" width="240" alt="Networks Hub" /> |
 
 ## 🚀 How to Use
 
