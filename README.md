@@ -120,7 +120,7 @@ Open **Tools** for everyday network diagnostics and troubleshooting, and use the
 - Android Studio (latest stable recommended)
 - JDK 17 or 21
 - Android SDK 35
-- Gradle 8.8
+- Gradle 8.8 (wrapper included — no global Gradle install required)
 
 ### Steps
 
@@ -133,22 +133,36 @@ Open **Tools** for everyday network diagnostics and troubleshooting, and use the
 
 2. Open the `netpulse/` folder in Android Studio and let Gradle sync.
 3. Connect an Android device (API 26+) or start an emulator.
-4. Run the app from Android Studio, or build from the terminal:
+4. Run the app from Android Studio, or build directly from the terminal using the included Gradle wrapper:
 
    ```bash
-   gradle wrapper
+   # Linux / macOS
    ./gradlew assembleDebug
    ./gradlew installDebug
+
+   # Windows
+   gradlew.bat assembleDebug
+   gradlew.bat installDebug
+   ```
+
+   To run unit tests:
+
+   ```bash
+   ./gradlew testReleaseUnitTest
    ```
 
 ## 📁 Project Structure
 
 ```text
 netpulse/
+├── .github/workflows/android-ci.yml          # GitHub Actions Android CI workflow
 ├── app/
 │   └── src/
 │       ├── main/java/com/netpulse/scanner/   # Kotlin source (package com.netpulse.scanner)
 │       └── test/java/com/netpulse/scanner/   # Unit tests
+├── docs/screenshots/                         # App UI screenshots
+├── gradle/wrapper/                           # Gradle 8.8 wrapper JAR & config
+├── gradlew / gradlew.bat                     # Gradle wrapper scripts
 ├── build.gradle.kts
 ├── settings.gradle.kts
 ├── gradle.properties
