@@ -28,12 +28,12 @@
 
 ## Project Structure
 
-The complete Android source code is provided in this repository as **`NetPulse-v5.5.0-source.zip`** (approx. 80 files). Extract it and open the `NetPulse/` folder in Android Studio. Main source lives under:
+The complete Android source code is in this repository. Clone the repository and open it in Android Studio. Main source lives under `app/src/main/java/com/netpulse/scanner`:
 
 ```text
-NetPulse/
-  app/src/main/java/com/netpulse/scanner/   # Kotlin source (package com.netpulse.scanner)
-  README.md                                # Project readme inside the source
+app/src/main/java/com/netpulse/scanner/   # Kotlin source (package com.netpulse.scanner)
+app/src/test/java/com/netpulse/scanner/   # Unit tests
+README.md                                # Project readme
 ```
 
 ## Build Requirements
@@ -45,8 +45,8 @@ NetPulse/
 
 ## How to Build & Run
 
-1. Download and extract `NetPulse-v5.5.0-source.zip` from this repository.
-2. Open the extracted `NetPulse/` folder in Android Studio and let Gradle sync.
+1. Clone this repository: `git clone https://github.com/Indiafollow/netpulse.git`
+2. Open the cloned `netpulse/` folder in Android Studio and let Gradle sync.
 3. Connect an Android device (API 26+) or start an emulator.
 4. Run the app from Android Studio, or build from the terminal:
 
@@ -59,11 +59,3 @@ gradle wrapper
 ## Safety Notice
 
 NetPulse is a network diagnostics and security-auditing tool. **Only scan, audit, or inspect networks and devices that you own or have explicit permission to test.** Unauthorized scanning or access may violate local laws and network policies. This project is provided for educational and legitimate network-administration purposes.
-
-## Author
-
-**Manveer Baghel**
-
-- Website: [smmview.in](https://smmview.in)
-- Instagram: [@smmview.in_](https://www.instagram.com/smmview.in_)
-- GitHub: [@Indiafollow](https://github.com/Indiafollow)
